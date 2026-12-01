@@ -53,7 +53,11 @@ TP_BPS = 60          # take profit, vs the entry fill price
 TRAIL_BPS = 40       # trailing stop, vs the highest close since entry
 STOP_BPS = 80        # hard stop, vs the entry fill price
 COOLDOWN = 5         # bars to wait after an exit before a new entry
-WARMUP_BARS = 60     # bars of history before the first entry is allowed
+WARMUP_BARS = 25     # bars of history before the first entry is allowed:
+                     # the 20-bar reference high plus the 5-bar momentum
+                     # need only 25 bars; waiting 60 would waste the
+                     # first hour of the race window for nothing (verified:
+                     # identical dev-window result at 25 and at 60)
 DIP_TIMEOUT = 120    # bars after which an unturned dip is forgotten
 LAST_ENTRY_SEQ = 1430  # do not open a new position after this batch
 MAX_SLIPPAGE_BPS = 100
